@@ -1,0 +1,24 @@
+{
+  "title": "Directed Low Rank MSO Is Slice-Wise Polynomial",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "Every fixed directed low rank MSO sentence in the cut-diversity model is decidable in polynomial time on finite digraphs. A three-copy encoding gives a vertex-colored undirected graph. Coherent lifts have bounded cutrank, and a first-order guard recovers the exact diversity threshold. The polynomial bound may depend on the sentence.",
+  "problemSources": [
+    {
+      "label": "LICS 2026 · Bojańczyk et al., Low Rank MSO, §7, Question 28, p. 22:19",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.22/LIPIcs.LICS.2026.22.pdf#page=19"
+    }
+  ],
+  "verification": "Lean 4.33.1 checks seven results on the encoding, arc recovery, coherent cuts, the 1 + 2k rank cap, profile counts and semantic compilation. The paper expands the first-order guards, proves the sharper rank bound and applies published Corollary 5.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. No personal review, external peer review or priority is claimed."
+}

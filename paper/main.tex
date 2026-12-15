@@ -13,7 +13,8 @@
 \newcommand{\inn}{\mathrm{in}}
 \newcommand{\true}{\mathrm{true}}
 \title{Directed Low Rank MSO Is Slice-Wise Polynomial}
-\author{Lane 31 research note}
+\author{Yuanhongde Wang}
+\hypersetup{pdfauthor={Yuanhongde Wang},pdftitle={Directed Low Rank MSO Is Slice-Wise Polynomial}}
 \date{15 December 2026}
 \begin{document}
 \maketitle
@@ -26,7 +27,7 @@ Section 7 of \cite{lowrank} defines a directed cut matrix using atomic pair type
 \[
  d_D(S)=r_D(S)+c_D(S).
 \]
-A set quantifier with fixed bound $k$ ranges over the sets $S$ for which $d_D(S)\le k$. The undirected version instead bounds the rank over $\mathbb F_2$ of the ordinary binary adjacency matrix across the cut. The source paper allows unary vertex colors in the undirected version (see its footnote~2).
+A set quantifier with fixed bound $k$ ranges over the sets $S$ for which $d_D(S)\le k$. The undirected version instead bounds the rank over $\mathbb F_2$ of the ordinary binary adjacency matrix across the cut. The source paper allows unary vertex colors in the undirected version (see its Section~2, p.~22:5).
 \begin{theorem}
 For every fixed sentence of directed low rank MSO, the class of finite digraphs satisfying that sentence is decidable in polynomial time. This answers Question~28 of \cite[\S7]{lowrank}.
 \end{theorem}
@@ -94,7 +95,7 @@ Finally, $H(D)$ has $3|V|$ vertices and $2|V|+|A|$ edges and is constructed in p
 \hfill$\square$
 
 \section{Verification}
-The accompanying Lean 4/Mathlib source checks the new reduction, including arc recovery, the rank inequality with cap $1+2k$, the first-order profile-cardinality test, and semantic preservation of the compiler for arbitrary formulas and assignments. The polynomial-time model-checking endpoint is the published corollary, not a Lean axiom. Independent exact replay exhausts all loop-allowing digraphs through order three and all loopless digraphs of order four, tests the block-rank identity with binary Gaussian elimination, and checks nested formula evaluations on small instances. These finite tests supplement the general proof.
+The Lean 4/Mathlib source treats core quantification and both first-order guards as semantic abbreviations. It checks the reduction, including arc recovery, the rank inequality with cap $1+2k$, the first-order profile-cardinality test, and semantic preservation of the compiler for arbitrary formulas and assignments. The polynomial-time model-checking endpoint is the published corollary, not a Lean axiom. Independent exact replay exhausts all loop-allowing digraphs through order three and all loopless digraphs of order four, tests the block-rank identity with binary Gaussian elimination, and checks nested formula evaluations on small instances. These finite tests supplement the general proof.
 
 \begin{thebibliography}{1}
 \bibitem{lowrank}

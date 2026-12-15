@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Set.Card
 
 open Set
+@[expose] public section
+
 namespace DirectedLowRank
 
 universe u
@@ -323,12 +327,12 @@ theorem compile_correct [Fintype V] [DecidableEq V] (D : Digraph V)
       · rw [← lift_update]
         exact (ih _ _).mpr hp
 
-#print axioms encode_symmetric
-#print axioms encode_loopless
-#print axioms decode_encode
-#print axioms coherent_iff
-#print axioms cutRank_bounded
-#print axioms foBound_iff
-#print axioms compile_correct
 
 end DirectedLowRank
+#print axioms DirectedLowRank.encode_symmetric
+#print axioms DirectedLowRank.encode_loopless
+#print axioms DirectedLowRank.decode_encode
+#print axioms DirectedLowRank.coherent_iff
+#print axioms DirectedLowRank.cutRank_bounded
+#print axioms DirectedLowRank.foBound_iff
+#print axioms DirectedLowRank.compile_correct
