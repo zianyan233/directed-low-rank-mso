@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this proof or verification artifact, please cite it."
+title: "Directed Low Rank MSO Is Slice-Wise Polynomial"
+type: software
+authors:
+  - name: "Lane 31 research note"
+version: "1.0.0"
+date-released: 2026-12-15
+license: MIT
+references:
+  - type: conference-paper
+    title: "Low Rank MSO"
+    authors:
+      - family-names: "Bojańczyk"
+        given-names: "Mikołaj"
+      - family-names: "Pilipczuk"
+        given-names: "Michał"
+      - family-names: "Przybyszewski"
+        given-names: "Wojciech"
+      - family-names: "Sokołowski"
+        given-names: "Marek"
+      - family-names: "Stamoulis"
+        given-names: "Giannos"
+    year: 2026
+    doi: 10.4230/LIPIcs.LICS.2026.22

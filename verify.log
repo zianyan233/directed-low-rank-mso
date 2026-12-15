@@ -1,0 +1,11 @@
+$ python3 verification/verify.py
+n=0 loops=True: digraphs=1 coherent_cuts=1
+n=1 loops=True: digraphs=2 coherent_cuts=4
+n=2 loops=True: digraphs=16 coherent_cuts=64
+n=3 loops=True: digraphs=512 coherent_cuts=4096
+n=4 loops=False: digraphs=4096 coherent_cuts=65536
+total graphs=4627, coherent cuts=69701, arbitrary sets=33809
+source/target formula comparisons=498
+mutation witnesses: dropped diversity guard, split fibre, transposed arc
+PASS
+exit=0

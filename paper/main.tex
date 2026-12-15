@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\FO}{\mathrm{FO}}
+\newcommand{\core}{\mathrm{core}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\inn}{\mathrm{in}}
+\newcommand{\true}{\mathrm{true}}
+\title{Directed Low Rank MSO Is Slice-Wise Polynomial}
+\author{Lane 31 research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 28 of Boja\'nczyk, Pilipczuk, Przybyszewski, Soko\l{}owski and Stamoulis (LICS 2026) affirmatively. A three-copy encoding sends a digraph to a vertex-colored undirected graph. A cut that respects the copies has bounded undirected cutrank whenever the original cut has bounded directed diversity. A first-order guard enforces the original diversity threshold exactly. The polynomial-time theorem for undirected low rank MSO then applies to the translated sentence.
+\end{abstract}
+
+\section{Question and model}
+Section 7 of \cite{lowrank} defines a directed cut matrix using atomic pair types. For a digraph $D=(V,A)$ and $S\subseteq V$, let $T=V\setminus S$. For $u\in S$ and $v\in T$, let $\tau_D(u,v)$ be the atomic type of this ordered pair. Equality is always false across the cut. For a graph with only the arc relation the remaining data are $A(u,u),A(v,v),A(u,v),A(v,u)$, with the diagonal bits constant in a loopless graph. Write $r_D(S)$ and $c_D(S)$ for the number of distinct rows and columns, respectively, in the matrix $(\tau_D(u,v))_{u\in S,v\in T}$ and put
+\[
+ d_D(S)=r_D(S)+c_D(S).
+\]
+A set quantifier with fixed bound $k$ ranges over the sets $S$ for which $d_D(S)\le k$. The undirected version instead bounds the rank over $\mathbb F_2$ of the ordinary binary adjacency matrix across the cut. The source paper allows unary vertex colors in the undirected version (see its footnote~2).
+\begin{theorem}
+For every fixed sentence of directed low rank MSO, the class of finite digraphs satisfying that sentence is decidable in polynomial time. This answers Question~28 of \cite[\S7]{lowrank}.
+\end{theorem}
+
+\section{Encoding arcs and cuts}
+Use three vertices $v^c,v^o,v^i$ for each $v\in V$, colored $C,O,I$ respectively. In the undirected graph $H(D)$ put in exactly the following edges:
+\[
+ \{v^c,v^o\},\ \{v^c,v^i\}\quad (v\in V),
+ \qquad
+ \{u^o,v^i\}\quad ((u,v)\in A).
+\]
+The graph is simple even when $D$ has loops. The $C$ vertices represent the original vertices, and
+\[
+ A^*(x,y)\;:=\;\exists o\,\exists i\,
+   \big(O(o)\land I(i)\land E(x,o)\land E(y,i)\land E(o,i)\big)
+\]
+satisfies $A^*(u^c,v^c)$ exactly when $(u,v)\in A$: the two port vertices are uniquely specified by their color and their core neighbor. Color makes this an ordered test despite $E$ being symmetric.
+
+Call $U\subseteq V(H(D))$ \emph{coherent} if, for each $v$, all three copies of $v$ are simultaneously in or out of $U$. Its first-order test, with $U$ as a predicate parameter, is
+\[
+ \operatorname{Coh}(U)\;:=\;
+ \forall x\,\forall y\,
+ \big((C(x)\land E(x,y))\to(U(x)\leftrightarrow U(y))\big).
+\]
+The coherent sets are exactly the lifts $\widetilde S=\{v^c,v^o,v^i:v\in S\}$, and restriction to cores is the inverse of lifting.
+
+\begin{lemma}
+For every $S\subseteq V(D)$,
+\[
+ \rk_{H(D)}(\widetilde S)\le 1+2d_D(S).
+\]
+In fact, $\rk_{H(D)}(\widetilde S)\le d_D(S)$.
+\end{lemma}
+\begin{proof}
+No core-to-port edge crosses a coherent cut. A core row of the cut matrix is therefore zero. An out-port row is the outgoing projection of its source profile, padded with zeros outside the in columns. An in-port row is the incoming projection of its source profile, padded with zeros outside the out columns. Thus there are at most $1+2r_D(S)$ distinct undirected rows; they span the row space. This proves the first inequality.
+
+For the sharper bound, order the rows by out, in, core and columns by in, out, core. The only two nonzero blocks are the diagonal blocks $A[S,T]$ and $A[T,S]^{\mathsf T}$, using $A$ here also for the binary adjacency matrix of $D$. Their ranks add. Each block is an entrywise projection of the atomic-type matrix and has at most $r_D(S)$ distinct rows and $c_D(S)$ distinct columns. Hence the rank sum is at most $2\min(r_D(S),c_D(S))\le d_D(S)$. This argument includes empty blocks.
+\end{proof}
+
+\section{Enforcing diversity and compiling the formula}
+The cutrank implication is only needed in one direction. It is not an exact replacement for a source quantifier: for instance, a split of two isolated vertices has rank zero after lifting but directed diversity two. We impose the exact threshold by an additional first-order formula.
+
+For fixed $r\ge 0$, the following test expresses that at most $r$ row profiles occur on the cores in $U$:
+\[
+ \begin{aligned}
+  \forall x_0\cdots\forall x_r\,\Big(&\bigwedge_{j=0}^r (C(x_j)\land U(x_j))\ \longrightarrow\\
+  &\bigvee_{0\le a<b\le r}\forall y\,\big(
+    (C(y)\land\neg U(y))\to \tau^*(x_a,y)=\tau^*(x_b,y)\big)\Big).
+ \end{aligned}
+\]
+Here $\tau^*$ compares the four Boolean tests obtained using $A^*$ in place of $A$; the displayed equality is a conjunction of four biconditionals, not a new predicate. The disjunction runs over pairs of indices from $0$ to $r$. If there are more than $r$ distinct row profiles, choose a representative of each of any $r+1$ distinct profiles to falsify the test. Conversely, a tuple falsifying it has pairwise distinct profiles. The column test for a bound $c$ interchanges which side supplies the tuple and the universally quantified vertex, preserving the ordered pair in $\tau^*$. The finite disjunction of the conjunction of the two tests over all $r+c\le k$ defines $\operatorname{Div}_k(U)$. In particular, on any coherent set it holds exactly when the restriction to cores has directed diversity at most $k$. Empty disjunctions are false, as usual.
+
+Translate every occurrence of the arc relation to $A^*$, retain equality and membership, and restrict each vertex quantifier to the core color. Commute with Boolean connectives and translate a monadic quantifier by
+\[
+  (\exists S{:}k\,\psi)^* =
+  \exists U{:}(1+2k)\,
+     \big(\operatorname{Coh}(U) \land
+          \operatorname{Div}_k(U) \land \psi^*\big),
+\]
+where $U$ is the variable for the lift of $S$, with the usual renaming of bound variables. Universal quantifiers are dual to existential ones. Both guards are $\FO$ with $U$ as a free monadic variable; they add no set quantifiers.
+
+Induct on the source formula with corresponding assignments, identifying an original vertex with its core and an original set with its lift. The atomic, Boolean, and vertex quantifier cases follow from the interpretation. If a source set witness exists, its lift is admitted by the rank bound and satisfies both guards; the induction hypothesis transfers its truth. Conversely a target witness satisfies coherence, so it is exactly a lift, and the diversity guard makes its restriction an admissible source witness. The induction hypothesis transfers truth back. This also proves correctness under arbitrary nesting of the restricted quantifiers.
+
+Finally, $H(D)$ has $3|V|$ vertices and $2|V|+|A|$ edges and is constructed in polynomial time. For a fixed source sentence its translation is a fixed undirected low rank MSO sentence. Apply \cite[Corollary~5]{lowrank} to evaluate that sentence in polynomial time on $H(D)$. The empty input, if treated separately by the model checker, is decided by evaluating the fixed source sentence directly.
+\hfill$\square$
+
+\section{Verification}
+The accompanying Lean 4/Mathlib source checks the new reduction, including arc recovery, the rank inequality with cap $1+2k$, the first-order profile-cardinality test, and semantic preservation of the compiler for arbitrary formulas and assignments. The polynomial-time model-checking endpoint is the published corollary, not a Lean axiom. Independent exact replay exhausts all loop-allowing digraphs through order three and all loopless digraphs of order four, tests the block-rank identity with binary Gaussian elimination, and checks nested formula evaluations on small instances. These finite tests supplement the general proof.
+
+\begin{thebibliography}{1}
+\bibitem{lowrank}
+M. Boja\'nczyk, M. Pilipczuk, W. Przybyszewski, M. Soko\l{}owski, and G. Stamoulis.
+\newblock Low Rank MSO.
+\newblock In \emph{41st Annual Symposium on Logic in Computer Science (LICS 2026)}, LIPIcs 380, 22:1--22:21. Schloss Dagstuhl, 2026.
+\newblock \href{https://doi.org/10.4230/LIPIcs.LICS.2026.22}{doi:10.4230/LIPIcs.LICS.2026.22}.
+\end{thebibliography}
+\end{document}
