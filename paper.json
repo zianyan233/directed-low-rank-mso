@@ -20,5 +20,7 @@
     }
   ],
   "verification": "Lean 4.33.1 checks seven results on the encoding, arc recovery, coherent cuts, the 1 + 2k rank cap, profile counts and semantic compilation. The paper expands the first-order guards, proves the sharper rank bound and applies published Corollary 5.",
-  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. No personal review, external peer review or priority is claimed."
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. No personal review, external peer review or priority is claimed.",
+  "doi": "10.5281/zenodo.25225125",
+  "zenodoDoi": "10.5281/zenodo.25225125"
 }

@@ -1,5 +1,7 @@
 # Directed Low Rank MSO Is Slice-Wise Polynomial
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25225125.svg)](https://doi.org/10.5281/zenodo.25225125)
+
 Yuanhongde Wang ([ORCID](https://orcid.org/0009-0002-0915-1481)) · Independent preprint · 15 December 2026
 
 [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean](lean/DirectedLowRank.lean) · [Verification and provenance](STATUS.md) · [MIT license](LICENSE)
